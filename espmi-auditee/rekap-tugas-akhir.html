@@ -64,6 +64,20 @@
             <span class="fw-bold fs-4 site-logo-text">eSPMI</span>
           </span>
         </div>
+        <!-- Pencarian menu sidebar -->
+        <div class="sidebar-search">
+          <div class="sidebar-search-inner">
+            <i class="ti ti-search sidebar-search-icon" aria-hidden="true"></i>
+            <input
+              type="search"
+              class="form-control"
+              placeholder="Cari menu..."
+              aria-label="Cari menu di sidebar"
+              autocomplete="off"
+              data-sidebar-search
+            />
+          </div>
+        </div>
         <ul class="navbar-nav flex-column">
           <!-- Nav item -->
           <li class="nav-item">
@@ -247,6 +261,20 @@
           <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body d-flex flex-column p-0">
+          <!-- Pencarian menu sidebar -->
+          <div class="sidebar-search">
+            <div class="sidebar-search-inner">
+              <i class="ti ti-search sidebar-search-icon" aria-hidden="true"></i>
+              <input
+                type="search"
+                class="form-control"
+                placeholder="Cari menu..."
+                aria-label="Cari menu di sidebar"
+                autocomplete="off"
+                data-sidebar-search
+              />
+            </div>
+          </div>
           <ul class="navbar-nav flex-column">
           <!-- Nav item -->
           <li class="nav-item">
@@ -771,6 +799,7 @@
     <script src="../dist/assets/js/theme.min.js"></script>
 
     <script src="../dist/assets/js/vendors/sidebarnav.js"></script>
+    <script src="../dist/assets/js/vendors/sidebar-search.js"></script>
     <script src="../dist/assets/js/vendors/espmi-filter-badge.js"></script>
     <script src="../dist/assets/js/vendors/espmi-form-select.js"></script>
     <script src="assets/js/espmi-toast.js"></script>

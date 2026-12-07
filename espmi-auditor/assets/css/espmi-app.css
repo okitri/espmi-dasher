@@ -1061,3 +1061,102 @@ body.espmi-col-resizing {
 }
 
 
+/* --------------------------------------------------------------------------
+   22. Pencarian menu sidebar (desktop + offcanvas)
+   Input diletakkan di atas <ul class="navbar-nav"> pada #miniSidebar dan
+   .offcanvasNav. Script: ../dist/assets/js/vendors/sidebar-search.js
+   -------------------------------------------------------------------------- */
+.sidebar-search {
+  flex: 0 0 auto;
+  padding: 0.75rem 1rem 0.5rem;
+}
+
+.sidebar-search-inner {
+  position: relative;
+}
+
+.sidebar-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.875rem;
+  transform: translateY(-50%);
+  color: var(--ds-gray-500);
+  font-size: 1rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.sidebar-search .form-control {
+  background-color: var(--ds-white);
+  border-color: var(--ds-gray-300);
+  padding-left: 2.5rem;
+  font-size: 0.875rem;
+}
+
+.sidebar-search .form-control:focus {
+  border-color: var(--ds-primary);
+  box-shadow: 0 0 0 0.2rem var(--ds-primary-bg-subtle);
+}
+
+.sidebar-search .form-control::placeholder {
+  color: var(--ds-gray-500);
+}
+
+/* Teks input tetap terbaca di dark mode. Theme eSPMI memetakan --ds-gray-100
+   (warna value form-control) ke warna latar, jadi khusus input pencarian kita
+   pakai --ds-body-color. */
+.sidebar-search .form-control,
+.sidebar-search .form-control:focus {
+  color: var(--ds-body-color);
+}
+
+[data-bs-theme='dark'] .sidebar-search .form-control,
+[data-bs-theme='dark'] .sidebar-search .form-control:focus {
+  color: var(--ds-body-color);
+}
+
+.sidebar-search-empty {
+  padding: 0 1rem 0.5rem;
+}
+
+/* Saat sidebar desktop diciutkan, input pencarian disembunyikan. */
+html.collapsed #miniSidebar .sidebar-search,
+html.collapsed #miniSidebar .sidebar-search-empty {
+  display: none;
+}
+
+/* Sidebar menjadi flex column agar brand + pencarian tetap di atas dan
+   daftar menu yang tersisa dapat menggulir sendiri. Dibatasi ke desktop
+   (>=991px) agar tidak menimpa `display:none` sidebar di layar kecil. */
+@media (min-width: 991px) {
+  html.expanded #miniSidebar {
+    display: flex;
+    flex-direction: column;
+  }
+
+  html.expanded #miniSidebar > .brand-logo,
+  html.expanded #miniSidebar > .sidebar-search {
+    flex: 0 0 auto;
+  }
+
+  html.expanded #miniSidebar > .navbar-nav {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+  }
+}
+
+/* Offcanvas mobile */
+.offcanvasNav .offcanvas-body {
+  min-height: 0;
+}
+
+.offcanvasNav .offcanvas-body > .sidebar-search {
+  flex: 0 0 auto;
+}
+
+.offcanvasNav .offcanvas-body > .navbar-nav {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+}
